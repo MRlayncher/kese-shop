@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина · кесе</title>
+  <meta name="description" content="Чайная лавка кесе в Алматы: улуны, пуэры, зелёный и красный чай небольшими партиями, посуда ручной работы.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <p>Доставка по Алматы в день заказа · по Казахстану 2-5 дней</p>
+        <p><a href="tel:+77273550019">+7 (727) 355-00-19</a> · ежедневно 10:00-20:00</p>
+      </div>
+    </div>
+    <div class="container header__bar">
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+      </button>
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="30" height="30">
+        <span class="logo__text">кесе <small>чайная лавка</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="catalog.html#ware">Посуда</a></li>
+          <li><a href="index.html#brewing">Как заваривать</a></li>
+          <li><a href="cart.html">Доставка и оплата</a></li>
+          <li><a href="index.html#footer">О лавке</a></li>
+        </ul>
+        <p class="site-nav__contacts">Жибек Жолы, 64 · каждый день 10-20</p>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn hide-mobile" type="button" aria-label="Поиск"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+        <button class="icon-btn hide-mobile" type="button" aria-label="Личный кабинет"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Корзина"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-link__count js-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page">
+      <div class="page__head page__head--inline">
+        <h1>Корзина</h1>
+        <p class="page__meta" id="cart-count"></p>
+      </div>
+
+      <form class="cart js-validate" id="order-form" novalidate>
+        <div class="cart__main">
+          <section aria-label="Товары в корзине">
+            <ul class="cart-list" id="cart-list" aria-live="polite"></ul>
+            <p class="empty" id="cart-empty" hidden>Корзина пуста. Загляните в <a href="catalog.html">каталог</a>.</p>
+            <a class="btn-link cart__back" href="catalog.html">Продолжить покупки <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          </section>
+
+          <fieldset class="delivery">
+            <legend>Доставка и получатель</legend>
+            <div class="chips" role="radiogroup" aria-label="Способ доставки">
+              <label class="chip"><input type="radio" name="delivery" value="courier" data-cost="1200" checked> <span>Курьер по Алматы · 1 200 ₸</span></label>
+              <label class="chip"><input type="radio" name="delivery" value="pickup" data-cost="0"> <span>Самовывоз из лавки</span></label>
+              <label class="chip"><input type="radio" name="delivery" value="post" data-cost="1500"> <span>Казпочта или CDEK · 1 500 ₸</span></label>
+            </div>
+            <div class="delivery__fields">
+              <div class="field">
+                <label class="field__label" for="order-name">Имя</label>
+                <input class="field__input" id="order-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="order-phone">Телефон</label>
+                <input class="field__input" id="order-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="order-city">Город</label>
+                <input class="field__input" id="order-city" name="city" type="text" autocomplete="address-level2" value="Алматы" required>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field" id="address-field">
+                <label class="field__label" for="order-address">Адрес</label>
+                <input class="field__input" id="order-address" name="address" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира" required>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="summary" aria-label="Ваш заказ">
+          <h2>Ваш заказ</h2>
+          <dl class="summary__lines">
+            <div><dt id="summary-items-label">Товары</dt><dd id="summary-items">0 ₸</dd></div>
+            <div><dt>Доставка</dt><dd id="summary-delivery">1 200 ₸</dd></div>
+            <div><dt>Пробник 10 г</dt><dd>в подарок</dd></div>
+            <div class="summary__total"><dt>Итого</dt><dd id="summary-total">0 ₸</dd></div>
+          </dl>
+          <div class="field">
+            <label class="field__label" for="order-promo">Промокод</label>
+            <input class="field__input" id="order-promo" name="promo" type="text" placeholder="Если есть">
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit" id="order-submit">Оформить заказ</button>
+          <p class="summary__note">Оплата картой или Kaspi при получении. Нажимая кнопку, вы соглашаетесь с условиями доставки.</p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__about">
+          <a class="logo logo--light" href="index.html">
+            <img src="images/logo-light.svg" alt="" width="30" height="30">
+            <span class="logo__text">кесе <small>чайная лавка</small></span>
+          </a>
+          <p>Чайная лавка в Алматы. Жибек Жолы, 64, вход со двора, второй этаж. Открыты каждый день с 10 до 20, чай в лавке наливаем бесплатно.</p>
+        </div>
+        <nav class="footer__col" aria-label="Магазин">
+          <h2>Магазин</h2>
+          <ul>
+            <li><a href="catalog.html">Каталог чая</a></li>
+            <li><a href="catalog.html#ware">Посуда</a></li>
+            <li><a href="catalog.html">Пробники</a></li>
+            <li><a href="catalog.html">Подарочные наборы</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Покупателям">
+          <h2>Покупателям</h2>
+          <ul>
+            <li><a href="cart.html">Доставка и оплата</a></li>
+            <li><a href="index.html#brewing">Как заваривать</a></li>
+            <li><a href="cart.html">Возврат и обмен</a></li>
+            <li><a href="index.html#footer">Вопросы и ответы</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h2>Связь</h2>
+          <address>
+            <a href="tel:+77273550019">+7 (727) 355-00-19</a>
+            <a href="mailto:hello@lavka-kese.kz">hello@lavka-kese.kz</a>
+            <a href="https://instagram.com/kese.lavka">Instagram: @kese.lavka</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2019-2026 кесе. Цены указаны в тенге.</p>
+        <p><a href="index.html#footer">Политика конфиденциальности</a> · <a href="index.html#footer">Публичная оферта</a></p>
+      </div>
+    </div>
+  </footer>
+  <dialog class="modal" id="order-modal" aria-labelledby="order-modal-title">
+    <p class="eyebrow eyebrow--accent" id="order-number"></p>
+    <h2 id="order-modal-title">Спасибо, заказ принят</h2>
+    <p id="order-sum"></p>
+    <p>Позвоним в течение 15 минут, чтобы уточнить время доставки. Пробник положим в коробку сами.</p>
+    <button class="btn btn--primary" type="button" data-close>Хорошо</button>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

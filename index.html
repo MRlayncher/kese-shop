@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>кесе · чайная лавка в Алматы</title>
+  <meta name="description" content="Чайная лавка кесе в Алматы: улуны, пуэры, зелёный и красный чай небольшими партиями, посуда ручной работы.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <p>Доставка по Алматы в день заказа · по Казахстану 2-5 дней</p>
+        <p><a href="tel:+77273550019">+7 (727) 355-00-19</a> · ежедневно 10:00-20:00</p>
+      </div>
+    </div>
+    <div class="container header__bar">
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+      </button>
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="30" height="30">
+        <span class="logo__text">кесе <small>чайная лавка</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="catalog.html#ware">Посуда</a></li>
+          <li><a href="index.html#brewing">Как заваривать</a></li>
+          <li><a href="cart.html">Доставка и оплата</a></li>
+          <li><a href="index.html#footer">О лавке</a></li>
+        </ul>
+        <p class="site-nav__contacts">Жибек Жолы, 64 · каждый день 10-20</p>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn hide-mobile" type="button" aria-label="Поиск"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+        <button class="icon-btn hide-mobile" type="button" aria-label="Личный кабинет"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Корзина"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-link__count js-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero__text">
+        <p class="eyebrow">Чайная лавка · Алматы · с 2019 года</p>
+        <h1>Чай, который мы&nbsp;пьём сами</h1>
+        <p class="lead">Возим небольшими партиями из Фуцзяни, Юньнани и Сидзуоки. Каждую партию сначала пробуем в лавке и только потом ставим на полку.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="catalog.html">Выбрать чай</a>
+          <a class="btn-link" href="#brewing">Как заваривать <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+        </div>
+      </div>
+      <figure class="hero__visual">
+        <div class="pack pack--red hero__pack hero__pack--back" aria-hidden="true">
+          <div class="pack__label">
+            <span class="pack__brand">кесе</span>
+            <span class="pack__name">Дянь Хун</span>
+            <span class="pack__weight">50 г · партия 27</span>
+          </div>
+          <span class="pack__stamp">№27</span>
+        </div>
+        <div class="pack pack--oolong hero__pack hero__pack--front" aria-hidden="true">
+          <div class="pack__label">
+            <span class="pack__brand">кесе</span>
+            <span class="pack__name">Те Гуаньинь</span>
+            <span class="pack__weight">50 г · партия 27</span>
+          </div>
+          <span class="pack__stamp">№27</span>
+        </div>
+        <figcaption class="note">
+          <span class="note__label">Сейчас в чайнике</span>
+          <span class="note__title">Дянь Хун, третий пролив</span>
+          <span class="note__text">Заходите попробовать: Жибек Жолы, 64</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="container" aria-label="Почему у нас">
+      <ul class="facts">
+        <li><strong>≈ 40 сортов</strong> на полке постоянно, остальное по сезону</li>
+        <li><strong>Пробники по 10 г</strong> чтобы не брать 100 г вслепую</li>
+        <li><strong>Отправка до 14:00</strong> заказы после уходят утром</li>
+      </ul>
+    </section>
+
+    <section class="section container">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--accent">Поступило 12 декабря</p>
+          <h2>Новая партия</h2>
+        </div>
+        <a class="btn-link" href="catalog.html">Весь каталог <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+      </div>
+      <div class="cards" id="featured-cards" aria-live="polite"></div>
+    </section>
+
+    <section class="section container categories">
+      <div class="categories__intro">
+        <p class="eyebrow eyebrow--accent">Каталог</p>
+        <h2>Что заварить</h2>
+        <p>Не знаете, с чего начать? Начните с улуна: он прощает ошибки и в температуре, и во времени.</p>
+      </div>
+      <ol class="category-list">
+        <li><a href="catalog.html"><span class="category-list__name">Улун</span> <span class="category-list__count">14 сортов</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+        <li><a href="catalog.html"><span class="category-list__name">Пуэр</span> <span class="category-list__count">9 сортов</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+        <li><a href="catalog.html"><span class="category-list__name">Зелёный</span> <span class="category-list__count">7 сортов</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+        <li><a href="catalog.html"><span class="category-list__name">Красный</span> <span class="category-list__count">6 сортов</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+        <li><a href="catalog.html"><span class="category-list__name">Белый</span> <span class="category-list__count">4 сорта</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+        <li><a href="catalog.html"><span class="category-list__name">Травяные сборы</span> <span class="category-list__count">5 сборов</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+      </ol>
+    </section>
+
+    <section class="brewing" id="brewing">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--accent">Шпаргалка</p>
+            <h2>Как заваривать</h2>
+          </div>
+          <p class="brewing__hint">Пропорции на гайвань или чайник 150 мл. Первый пролив можно слить.</p>
+        </div>
+        <table class="brew-table">
+          <thead>
+            <tr><th scope="col">Чай</th><th scope="col">Вода</th><th scope="col">Время</th><th scope="col">На 150 мл</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Зелёный</th><td data-label="Вода">75-80 °C</td><td data-label="Время">30-60 с</td><td data-label="На 150 мл">4 г</td></tr>
+            <tr><th scope="row">Улун</th><td data-label="Вода">90-95 °C</td><td data-label="Время">20-40 с, +5 с на пролив</td><td data-label="На 150 мл">6 г</td></tr>
+            <tr><th scope="row">Красный</th><td data-label="Вода">90 °C</td><td data-label="Время">2-3 мин</td><td data-label="На 150 мл">4 г</td></tr>
+            <tr><th scope="row">Пуэр</th><td data-label="Вода">95-100 °C</td><td data-label="Время">10-20 с</td><td data-label="На 150 мл">7 г</td></tr>
+            <tr><th scope="row">Белый</th><td data-label="Вода">85 °C</td><td data-label="Время">1-2 мин</td><td data-label="На 150 мл">5 г</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="newsletter">
+        <div class="newsletter__text">
+          <h2>Письмо раз в месяц</h2>
+          <p>Когда приходит новая партия, пишем, что привезли и как это заваривать. Без скидочного спама.</p>
+        </div>
+        <form class="newsletter__form js-validate" id="subscribe-form" data-success="subscribe-modal" novalidate>
+          <div class="field">
+            <label class="field__label" for="subscribe-email">Ваш email</label>
+            <input class="field__input" id="subscribe-email" name="email" type="email" placeholder="name@mail.kz" autocomplete="email" required>
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Подписаться</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__about">
+          <a class="logo logo--light" href="index.html">
+            <img src="images/logo-light.svg" alt="" width="30" height="30">
+            <span class="logo__text">кесе <small>чайная лавка</small></span>
+          </a>
+          <p>Чайная лавка в Алматы. Жибек Жолы, 64, вход со двора, второй этаж. Открыты каждый день с 10 до 20, чай в лавке наливаем бесплатно.</p>
+        </div>
+        <nav class="footer__col" aria-label="Магазин">
+          <h2>Магазин</h2>
+          <ul>
+            <li><a href="catalog.html">Каталог чая</a></li>
+            <li><a href="catalog.html#ware">Посуда</a></li>
+            <li><a href="catalog.html">Пробники</a></li>
+            <li><a href="catalog.html">Подарочные наборы</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Покупателям">
+          <h2>Покупателям</h2>
+          <ul>
+            <li><a href="cart.html">Доставка и оплата</a></li>
+            <li><a href="index.html#brewing">Как заваривать</a></li>
+            <li><a href="cart.html">Возврат и обмен</a></li>
+            <li><a href="index.html#footer">Вопросы и ответы</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h2>Связь</h2>
+          <address>
+            <a href="tel:+77273550019">+7 (727) 355-00-19</a>
+            <a href="mailto:hello@lavka-kese.kz">hello@lavka-kese.kz</a>
+            <a href="https://instagram.com/kese.lavka">Instagram: @kese.lavka</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2019-2026 кесе. Цены указаны в тенге.</p>
+        <p><a href="index.html#footer">Политика конфиденциальности</a> · <a href="index.html#footer">Публичная оферта</a></p>
+      </div>
+    </div>
+  </footer>
+  <dialog class="modal" id="subscribe-modal" aria-labelledby="subscribe-modal-title">
+    <p class="eyebrow eyebrow--accent">Подписка</p>
+    <h2 id="subscribe-modal-title">Готово, вы в списке</h2>
+    <p>Первое письмо придёт, когда приедет следующая партия.</p>
+    <button class="btn btn--primary" type="button" data-close>Хорошо</button>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

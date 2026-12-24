@@ -1,0 +1,91 @@
+@host = http://localhost:3000
+@apiKey = {{$dotenv API_KEY}}
+
+### Список категорий
+GET {{host}}/api/categories
+
+### Все товары
+GET {{host}}/api/products
+
+### Товары одной категории
+GET {{host}}/api/products?category=oolong
+
+### Товар по id
+GET {{host}}/api/products/1
+
+### Несуществующий товар
+GET {{host}}/api/products/999
+
+### Создание товара
+POST {{host}}/api/products
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "categoryId": 2,
+  "name": "Шу пуэр «Лао Ча Тоу»",
+  "region": "Юньнань, Мэнхай",
+  "notes": "финик, темный шоколад",
+  "price": 5200,
+  "weightGrams": 100
+}
+
+### Создание без ключа api
+POST {{host}}/api/products
+Content-Type: application/json
+
+{ "categoryId": 2, "name": "Тест", "price": 100 }
+
+### Создание с неверными данными
+POST {{host}}/api/products
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{ "categoryId": "два", "name": "Т", "price": -5 }
+
+### Удаление товара
+DELETE {{host}}/api/products/13
+X-Api-Key: {{apiKey}}
+
+### Удаление товара, который есть в заказах
+DELETE {{host}}/api/products/1
+X-Api-Key: {{apiKey}}
+
+### Список заказов
+GET {{host}}/api/orders
+
+### Заказ по id
+GET {{host}}/api/orders/1
+
+### Создание заказа
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Ардор",
+  "phone": "+7 (701) 987-65-43",
+  "delivery": "courier",
+  "address": "ул. Сатпаева 22, кв. 14",
+  "items": [
+    { "productId": 3, "quantity": 1 },
+    { "productId": 7, "quantity": 2 }
+  ]
+}
+
+### Удаление заказа
+DELETE {{host}}/api/orders/6
+X-Api-Key: {{apiKey}}
+
+### CORS: запрос с разрешенного источника
+GET {{host}}/api/categories/1
+Origin: http://127.0.0.1:5500
+
+### CORS: preflight перед POST
+OPTIONS {{host}}/api/products
+Origin: http://127.0.0.1:5500
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type, x-api-key
+
+### CORS: чужой источник
+GET {{host}}/api/categories/1
+Origin: https://evil.example

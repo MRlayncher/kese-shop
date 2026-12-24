@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог чая · кесе</title>
+  <meta name="description" content="Чайная лавка кесе в Алматы: улуны, пуэры, зелёный и красный чай небольшими партиями, посуда ручной работы.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <p>Доставка по Алматы в день заказа · по Казахстану 2-5 дней</p>
+        <p><a href="tel:+77273550019">+7 (727) 355-00-19</a> · ежедневно 10:00-20:00</p>
+      </div>
+    </div>
+    <div class="container header__bar">
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+      </button>
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="30" height="30">
+        <span class="logo__text">кесе <small>чайная лавка</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a href="catalog.html#ware">Посуда</a></li>
+          <li><a href="index.html#brewing">Как заваривать</a></li>
+          <li><a href="cart.html">Доставка и оплата</a></li>
+          <li><a href="index.html#footer">О лавке</a></li>
+        </ul>
+        <p class="site-nav__contacts">Жибек Жолы, 64 · каждый день 10-20</p>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn hide-mobile" type="button" aria-label="Поиск"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+        <button class="icon-btn hide-mobile" type="button" aria-label="Личный кабинет"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Корзина"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-link__count js-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Каталог</li>
+        </ol>
+      </nav>
+      <div class="page__head">
+        <h1>Каталог чая</h1>
+        <p class="page__meta" id="catalog-meta"></p>
+      </div>
+
+      <div class="catalog">
+        <aside class="filters" id="filters">
+          <form class="filters__form" id="filters-form" novalidate>
+            <fieldset class="filters__group">
+              <legend>Вид чая</legend>
+              <label class="check"><input type="checkbox" name="kind" value="oolong"> <span>Улун</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="puer"> <span>Пуэр</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="green"> <span>Зелёный</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="red"> <span>Красный</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="white"> <span>Белый</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="herbal"> <span>Травяные сборы</span> <span class="check__count"></span></label>
+              <label class="check"><input type="checkbox" name="kind" value="ware"> <span>Посуда</span> <span class="check__count"></span></label>
+            </fieldset>
+            <fieldset class="filters__group">
+              <legend>Регион</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="region" value="all" checked> <span>Все</span></label>
+                <label class="chip"><input type="radio" name="region" value="Фуцзянь"> <span>Фуцзянь</span></label>
+                <label class="chip"><input type="radio" name="region" value="Юньнань"> <span>Юньнань</span></label>
+                <label class="chip"><input type="radio" name="region" value="Сидзуока"> <span>Сидзуока</span></label>
+                <label class="chip"><input type="radio" name="region" value="Уишань"> <span>Уишань</span></label>
+                <label class="chip"><input type="radio" name="region" value="Алатау"> <span>Алатау</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="filters__group">
+              <legend>Цена, ₸</legend>
+              <div class="filters__price">
+                <div class="field">
+                  <label class="field__label" for="price-from">от</label>
+                  <input class="field__input" id="price-from" name="priceFrom" type="number" min="0" step="100" inputmode="numeric" placeholder="1 500">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="price-to">до</label>
+                  <input class="field__input" id="price-to" name="priceTo" type="number" min="0" step="100" inputmode="numeric" placeholder="8 000">
+                </div>
+              </div>
+              <p class="field__error" id="price-error" aria-live="polite"></p>
+            </fieldset>
+            <button class="btn btn--secondary btn--block" type="reset">Сбросить фильтры</button>
+          </form>
+        </aside>
+
+        <section class="results" aria-label="Товары">
+          <div class="toolbar">
+            <button class="btn btn--dark filters-toggle" type="button" aria-expanded="false" aria-controls="filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg> Фильтры</button>
+            <div class="active-filters" id="active-filters"></div>
+            <label class="sort">
+              <span class="visually-hidden">Сортировка</span>
+              <select id="sort">
+                <option value="new">Сначала новые</option>
+                <option value="cheap">Сначала дешевле</option>
+                <option value="expensive">Сначала дороже</option>
+              </select>
+            </label>
+          </div>
+          <div class="cards cards--catalog" id="catalog-cards" aria-live="polite"></div>
+          <p class="empty" id="catalog-empty" hidden>Ничего не нашлось. Попробуйте убрать часть фильтров.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__about">
+          <a class="logo logo--light" href="index.html">
+            <img src="images/logo-light.svg" alt="" width="30" height="30">
+            <span class="logo__text">кесе <small>чайная лавка</small></span>
+          </a>
+          <p>Чайная лавка в Алматы. Жибек Жолы, 64, вход со двора, второй этаж. Открыты каждый день с 10 до 20, чай в лавке наливаем бесплатно.</p>
+        </div>
+        <nav class="footer__col" aria-label="Магазин">
+          <h2>Магазин</h2>
+          <ul>
+            <li><a href="catalog.html">Каталог чая</a></li>
+            <li><a href="catalog.html#ware">Посуда</a></li>
+            <li><a href="catalog.html">Пробники</a></li>
+            <li><a href="catalog.html">Подарочные наборы</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Покупателям">
+          <h2>Покупателям</h2>
+          <ul>
+            <li><a href="cart.html">Доставка и оплата</a></li>
+            <li><a href="index.html#brewing">Как заваривать</a></li>
+            <li><a href="cart.html">Возврат и обмен</a></li>
+            <li><a href="index.html#footer">Вопросы и ответы</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h2>Связь</h2>
+          <address>
+            <a href="tel:+77273550019">+7 (727) 355-00-19</a>
+            <a href="mailto:hello@lavka-kese.kz">hello@lavka-kese.kz</a>
+            <a href="https://instagram.com/kese.lavka">Instagram: @kese.lavka</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2019-2026 кесе. Цены указаны в тенге.</p>
+        <p><a href="index.html#footer">Политика конфиденциальности</a> · <a href="index.html#footer">Публичная оферта</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
